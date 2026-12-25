@@ -1,0 +1,29 @@
+-- PlasmaHudClient Script Backup
+-- This is a reference for the 1358 line script that needs to be restored
+-- The script implements the Launch Simulator HUD system
+
+-- SERVICES
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+-- REMOTES
+local ChargeEvent = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ChargeEvent")
+local ThrowEvent = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("ThrowEvent")
+local BuyTierEvent = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("BuyTierEvent")
+local GameConfig = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("GameConfig"))
+local CapacitorTiers = GameConfig.CapacitorTiers
+local CosmicAltitudeZones = GameConfig.CosmicAltitudeZones
+local ThrowConfig = GameConfig.Throw
+
+-- CONSTANTS
+local METER_FULL_CHARGE = 10 -- Cosmetic full threshold
+local CREDITS_PER_METRE = ThrowConfig.CreditsPerMetre
+local MIN_CREDITS = ThrowConfig.MinCredits
+local BASE_ALTITUDE_PER_CHARGE = ThrowConfig.BaseAltitudePerCharge
+local THROW_COOLDOWN = ThrowConfig.Cooldown
+
+-- TYPE DEFINITIONS
+-- etc...
